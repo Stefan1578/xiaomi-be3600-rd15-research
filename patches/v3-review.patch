@@ -1,0 +1,63 @@
+--- /media/stefan1578/Archivio/Progetti/xiaomi-be3600/notes/rd15-revisions/ipq5332-xiaomi-be3600-rd15-v2-review.dts	2026-11-29 11:07:38.187130352 +0100
++++ /media/stefan1578/Archivio/Progetti/xiaomi-be3600/notes/rd15-revisions/ipq5332-xiaomi-be3600-rd15-v3-review.dts	2026-11-29 11:58:53.163045876 +0100
+@@ -6,6 +6,7 @@
+ #include <dt-bindings/clock/qcom,ipq5332-gcc.h>
+ #include <dt-bindings/clock/qcom,ipq5332-nsscc.h>
+ #include <dt-bindings/interconnect/qcom,ipq5332.h>
++#include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/net/qcom,ipq9574-pcs.h>
+@@ -341,11 +342,10 @@
+ };
+ 
+ &{/soc@0} {
+-    /* PROVISIONAL: stock 1.0.106 exposes one ess-uniphy region at
+-     * 0x7a00000/0x20000. This candidate splits it into two 0x10000 PCS
+-     * instances and borrows the IPQ9574 driver, whose match table has no
+-     * IPQ5332 entry. Register-layout equivalence is not demonstrated.
+-     * Keep flash blocked until an IPQ5332-specific validation exists.
++    /* Stock exposes one 0x7a00000/0x20000 UNIPHY region; RD15 reference
++     * RAM testing validates PCS0 with SGMII/2500BASE-X at 2.5 Gb/s. The
++     * YT9215S CPU path uses PCS1 at 2500BASE-X. Both instances use the
++     * qcom,ipq9574-pcs driver; the target unit still needs live validation.
+      */
+     uniphy0: ethernet-pcs@7a00000 {
+         compatible = "qcom,ipq9574-pcs";
+@@ -419,11 +419,14 @@
+                       "gcc_uniphy0_sys_clk",
+                       "gcc_uniphy1_ahb_clk",
+                       "gcc_uniphy1_sys_clk";
++        phy-reset-gpios = <&tlmm 51 GPIO_ACTIVE_LOW>;
+         pinctrl-0 = <&mdio1_pins &mdio0_pins>;
+         pinctrl-names = "default";
+-        /* GPIO51 reset is unresolved: stock DTB uses legacy phy-reset-gpio
+-         * flags=0; current Linux MDIO driver has no consumer for that property.
+-         * Do not invent polarity or pulse timing here.
++        /* GPIO51 is the shared IPQ5332 MDIO reset. Patch 0387 consumes
++         * phy-reset-gpios after LDO/UNIPHY clock enable and pulses it 100 ms.
++         * Active-low follows the Qualcomm reference sequence. The stock
++         * legacy phy-reset-gpio property does not encode the same standard
++         * polarity semantics; keep NAND writes blocked until RAM validation.
+          */
+         #address-cells = <1>;
+         #size-cells = <0>;
+@@ -440,8 +443,10 @@
+         /* Xiaomi 1.0.106 autoloads yt_switch.ko; it locates /soc/mdio@90000.
+          * DSA uses the standard YT921x binding. Stock port_map maps LAN1,
+          * LAN2, LAN3 to internal PHY 3, 2, 1 respectively. Vendor swconfig
+-         * calls its CPU port 5; DSA port 8 is provisional pending live ID
+-         * and link verification. reg 0x1d is the upstream default address.
++         * calls its CPU port 5 in the vendor logical map; YT921x DSA uses
++         * external GMAC port 8 as CPU at 2500BASE-X. RD15 reference RAM
++         * tests support port8-to-PPE2; target live link check remains pending.
++         * reg 0x1d is the upstream default address.
+          */ 
+@@ -576,7 +581,8 @@
+             ppe_port1: port@1 {
+                 reg = <1>;
+                 label = "eth1";
+-                phy-mode = "2500base-x";
++                phy-mode = "sgmii";
++                managed = "in-band-status";
+                 phy-handle = <&phy0c>;
+                 qcom,phy-fallback-handle = <&phy07>;
+                 pcs-handle = <&uniphy0_mii0>;
