@@ -1,8 +1,12 @@
-# Review patch series
+# Patch status
 
-These are review artifacts, not production patches.
+No installable or directly applicable DTS patch series is published here yet.
 
-1. v2-review.patch — initial audit-driven DTS revision relative to the pre-audit DTS snapshot. It changes the YT9215 DSA representation, candidate CPU link and PPE mapping, and records PCS/GPIO uncertainties.
-2. v3-review.patch — incremental revision from v2 to v3. It restores the GPIO descriptor property with an explicit warning, refines the vendor CPU-port/DSA numbering explanation, and adjusts PPE port 1 back to SGMII with in-band status.
+The investigation produced multiple local DTS review revisions, but the complete source snapshots, exact patch context and target hardware validation have not all been independently reproduced in a clean checkout. To avoid distributing a misleading or partially applicable patch, those candidate diffs are being withheld from this public repository for now.
 
-The v3 patch is an incremental diff against the v2 review DTS, not a standalone patch against upstream OpenWrt. The hunk timestamps and paths reflect the original local working tree. Neither patch is flash authorization.
+The technical conclusions and evidence limits are documented in:
+- ../docs/findings.md
+- ../docs/validation-matrix.md
+- ../docs/recovery-and-safety.md
+
+A patch will be added only when it can be regenerated from a clean, identified base revision and passes reproducible validation. Any future patch will remain experimental until live hardware and recovery tests are complete.
