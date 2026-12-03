@@ -10,6 +10,7 @@ A read-only inventory was collected over authenticated SSH on 2026-12-03. It rec
 
 - [Live target-unit inventory](docs/target-unit-live-inventory.md)
 - [2026-12-03 acquisition report](reports/2026-12-03-target-unit-live-inventory.md)
+- [2026-12-03 access-point tuning and LAN benchmarks](reports/2026-12-03-access-point-tuning.md)
 
 The live inventory supersedes the earlier statement that the target had not been flashed or persistently modified. Historical research notes remain useful but must not be mistaken for the current live software state.
 
