@@ -25,7 +25,11 @@ No configuration, firmware, boot variables, partition contents, or packages were
 
 ## Notable configuration/runtime difference
 
-UCI specifies MTU 9000 for both `br-lan` and `port4`; the live kernel reported MTU 1500 on `br-lan` and 9000 on `port4`. This is documented as a discrepancy, not silently normalized.
+UCI and `ubus` report MTU 9000 for `br-lan`, but the live kernel/sysfs report 1500. `port4` is 9000; wireless bridge members `ath0` and `ath1` and other LAN-facing ports are 1500. The bridge therefore does not currently expose effective MTU 9000. No changes were made and jumbo-frame forwarding across the bridge has not been demonstrated.
+
+## LuCI runtime check
+
+`uhttpd` and `rpcd` were running. The LuCI root page and Argon CSS/JavaScript assets returned HTTP 200; unauthenticated admin routes returned HTTP 403 as expected for protected routes. The ubus LuCI objects were registered, and the system log contained a successful root-login event. This verifies frontend/backend availability and a successful login event, but not every individual page or action.
 
 ## Publication hygiene
 
