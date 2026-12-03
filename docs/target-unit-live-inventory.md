@@ -89,7 +89,7 @@ Observed logical devices and interfaces:
 - `br-lan` was UP with runtime MTU 1500 at acquisition.
 - UCI contains MTU 9000 for both the bridge device and `port4`.
 
-**Important discrepancy:** the persistent UCI value for `br-lan` is 9000, while the live kernel interface reported MTU 1500. The `port4` live MTU was 9000. This inventory records both observations and does not assume the configured bridge MTU has taken effect.
+**Runtime clarification (rechecked 2026-12-03):** the persistent UCI value and `ubus` device status report 9000 for `br-lan`, but the kernel interface and sysfs report 1500. `port4` is 9000, while the bridge's wireless member interfaces `ath0` and `ath1` are 1500; the other LAN-facing DSA interfaces observed are also 1500. The bridge therefore does not currently expose an effective 9000-byte MTU. This is a configuration/runtime discrepancy; no changes were made. Jumbo-frame forwarding across the whole bridge has not been demonstrated.
 
 The YT921x switch and PHY drivers were loaded: `yt921x`, `yt_phy_module`, and `tag_yt921x`. The Qualcomm NSS/PPE stack was also present, including `qca_nss_dp`, `qca_nss_ppe`, `qca_nss_sfe`, and `qca_ssdk`.
 
@@ -125,7 +125,7 @@ These are instantaneous status readings, not maximum PHY capability or a through
 - Vendor wireless stack includes QCA cfg80211, hostap, firmware and supplicant packages.
 - Kernel modules include Qualcomm NSS/PPE, YT921x DSA and YT PHY drivers.
 
-The HTTP landing page was independently confirmed to return HTTP 200. This confirms web-server reachability; it does not by itself constitute an end-to-end test of every authenticated LuCI action.
+The LuCI frontend was rechecked from the management host: the root page returned HTTP 200 and the Argon CSS and LuCI JavaScript assets returned HTTP 200. Unauthenticated requests to the protected LuCI admin routes returned HTTP 403, consistent with access control. `uhttpd` and `rpcd` were both reported running by procd; the `luci`, `luci-rpc`, and related ubus objects were registered. The system log also contained a successful root-login event. This establishes that the frontend, backend services, and login path have been active, but does not constitute a click-through test of every LuCI page or action.
 
 ## Resource state at acquisition
 
