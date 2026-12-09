@@ -2,7 +2,7 @@
 
 Reverse-engineering and live-system research for the Xiaomi BE3600 RD15, board AP-MI04.1-C2 / Qualcomm IPQ5332. The work focuses on Ethernet, the YT921x switch, reset sequencing, PCS topology, vendor acceleration, and safe recovery constraints.
 
-**Status: research only — not a flashable firmware release.** No firmware in this repository is approved for installation. The live target unit is currently running an OpenWrt 25.12-SNAPSHOT build with Linux 5.4.213. This is a live observation of the running system, not a release or installation recommendation.
+**Status: pre-release research — no public flashable firmware release is available yet.** Factory UBI and sysupgrade images were generated for two owner-specific network configurations on 2026-12-05, but they are not yet suitable as universal downloads. Their first-boot LAN addresses differ (.251 and .252), the stock Xiaomi web-updater path has not been verified, and a recovery path for failed boots has not been demonstrated. See [distribution readiness](docs/distribution-readiness.md) before attempting any installation.
 
 ## Live target status
 
@@ -11,6 +11,7 @@ A read-only inventory was collected over authenticated SSH on 2026-12-03. It rec
 - [Live target-unit inventory](docs/target-unit-live-inventory.md)
 - [2026-12-03 acquisition report](reports/2026-12-03-target-unit-live-inventory.md)
 - [2026-12-03 access-point tuning and LAN benchmarks](reports/2026-12-03-access-point-tuning.md)
+- [Distribution readiness and release blockers](docs/distribution-readiness.md)
 
 The live inventory supersedes the earlier statement that the target had not been flashed or persistently modified. Historical research notes remain useful but must not be mistaken for the current live software state.
 
