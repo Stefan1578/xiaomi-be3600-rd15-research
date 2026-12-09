@@ -2,7 +2,7 @@
 
 Reverse-engineering and live-system research for the Xiaomi BE3600 RD15, board AP-MI04.1-C2 / Qualcomm IPQ5332. The work focuses on Ethernet, the YT921x switch, reset sequencing, PCS topology, vendor acceleration, and safe recovery constraints.
 
-**Status: pre-release research — no public flashable firmware release is available yet.** Factory UBI and sysupgrade images were generated for the owner's reference unit on 2026-12-05, but they are not yet suitable as a universal download. The first-boot network configuration is specific to the owner's LAN, the stock Xiaomi web-updater path has not been verified, and a recovery path for failed boots has not been demonstrated. See [distribution readiness](docs/distribution-readiness.md) before attempting any installation.
+**Status: pre-release research — no public flashable firmware release is available yet.** A DHCP-first ARM32 candidate using the Xiaomi-compatible 5.4.213 kernel was generated locally on 2026-12-09 and structurally verified, but it has not been boot-tested on hardware, has no demonstrated recovery path, and has not passed the vendor-binary redistribution review. The images are not published for download. See [distribution readiness](docs/distribution-readiness.md) before attempting any installation.
 
 ## Live target status
 
