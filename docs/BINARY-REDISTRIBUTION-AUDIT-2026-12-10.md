@@ -82,3 +82,12 @@ This is a precautionary release gate, not a conclusion that every vendor compone
 ## Boundaries
 
 This audit did not flash either router, access `.251` or `.252`, alter the candidate image, contact Xiaomi/Qualcomm, or obtain legal advice. It does not certify that the current image is safe to install or lawful to redistribute.
+
+
+## Source-material availability check
+
+A follow-up read-only search of the Beelink project workspace found no vendor source-feed checkout (no `feeds` or `vendor_feed` source directories), no retained `.apk` or `.ipk` package archives for the installed packages, and no separate source archives for the vendor packages. The available local trees are extracted root filesystems and the generated candidate/overlay artifacts. The APK package cache directory contains installed-file lists and metadata support files, not the original package archives.
+
+This means the present workspace is not sufficient to produce a complete corresponding-source bundle or to reconstruct reliable package-level provenance. In particular, the vendor package names and version strings are not a substitute for source archives, commit IDs, patches, build recipes or the license texts shipped upstream.
+
+**Audit status:** initial inventory complete; source/provenance recovery blocked by missing feed and package-source material. Next useful technical step is to identify the exact upstream firmware/build origin and recover the corresponding source packages and notices from an authorized/public source, then map their contents to the installed files. Do not infer redistribution permission from package names or from a generic Qualcomm license covering a different repository.
