@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Generate RD15 Wi-Fi defaults and set the Italian regulatory domain.
+# Operators outside Italy must change the country code to their jurisdiction.
+
+if [ ! -s /etc/config/wireless ]; then
+    . /lib/wifi/qcawifi_generate.sh
+    generate_wireless_config /etc/config/wireless
+    uci -q set wireless.radio0.country='IT'
+    uci -q set wireless.radio1.country='IT'
+    uci -q commit wireless
+fi
+
+exit 0
