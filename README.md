@@ -56,6 +56,7 @@ Experimental hardware research. The generalized image is not certified, and its 
 
 ## Latest technical audits
 
+- [v4 build status](docs/BUILD-STATUS-2026-12-10.md) — current image hashes, static checks, unresolved hardware and redistribution gates.
 - [Ethernet 2.5 GbE static audit](docs/ETHERNET-2P5G-STATIC-AUDIT-2026-12-10.md) — Motorcomm YT8821/YT9215 driver presence and remaining hardware checks.
 - [MAC validation rebuild addendum](docs/MAC-VALIDATION-REBUILD-ADDENDUM-2026-12-10.md) — shared ART MAC validation, Router/AP and Wi-Fi country regression tests, and rebuilt private candidate checks.
 - [RD15 device-tree Ethernet topology](docs/RD15-DTB-ETHERNET-TOPOLOGY-2026-12-10.md) — extracted DTB mapping for YT9215, DP1/DP2, 2.5G links and unresolved MAC behavior.
