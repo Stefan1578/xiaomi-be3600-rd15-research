@@ -2,7 +2,7 @@
 
 Reverse-engineering and firmware generalization research for the Xiaomi BE3600 RD15, board AP-MI04.1-C2 / Qualcomm IPQ5332. The goal is to turn owner-specific configurations into a generic build for other compatible Chinese-market RD15 units.
 
-**Status: experimental pre-release.** The source configurations have been operating on two owner-held RD15 units. The current generalized Router/Access Point candidate is a separate artifact: it has passed structural image and packaging checks, but that exact generalized image has not been installed or boot-tested on hardware. Its behavior on other units is therefore not guaranteed.
+**Status: experimental source/research release; no flashable binary is published.** The source configurations have been operating on two owner-held RD15 units. The current generalized Router/Access Point candidate is a separate artifact: it has passed structural image and packaging checks, but that exact generalized image has not been installed or boot-tested on hardware. Its behavior on other units is therefore not guaranteed.
 
 The candidate uses the Xiaomi-compatible ARM32 5.4.213 kernel. It starts in Router mode (WAN DHCP on port4; LAN 192.168.50.1/24 on ports1–3) and offers an Italian LuCI selector for Router and Access Point modes. The image files remain local and are not currently offered as public downloads. See the [dual-mode candidate report](docs/dual-mode-candidate-2026-12-10.md), [distribution readiness](docs/distribution-readiness.md) and [experimental firmware disclaimer](docs/DISCLAIMER.md).
 
