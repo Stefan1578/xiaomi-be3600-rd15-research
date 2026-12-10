@@ -13,4 +13,4 @@ Contents:
 
 This overlay is not a complete firmware build system and is not flashable. It contains no kernel, Xiaomi/QSDK root filesystem, Qualcomm driver binaries, Wi-Fi firmware, board data, ART/calibration, unit identifiers, keys or stock SSH helper. The generalized binary remains unpublished because vendor-component provenance and redistribution rights are not yet established.
 
-See the repository's disclaimer, binary redistribution audit, Ethernet static audit and MAC validation rebuild addendum. Hardware 2.5 GbE negotiation is not yet validated.
+See the repository's disclaimer, binary redistribution audit, Ethernet static audit, [device-tree Ethernet topology audit](../docs/RD15-DTB-ETHERNET-TOPOLOGY-2026-12-10.md) and MAC validation rebuild addendum. Hardware 2.5 GbE negotiation is not yet validated.
