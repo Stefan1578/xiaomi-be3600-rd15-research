@@ -73,4 +73,4 @@ That procedure is not a generic copy-and-paste recipe:
 - Use GitHub Releases for binary assets; keep source, build metadata, checksums, notices and installation/recovery instructions in the repository.
 - Until a release passes the required checks, describe the project as experimental/pre-release and do not imply universal RD15 compatibility.
 
-See [the experimental firmware disclaimer](DISCLAIMER.md).
+See [the experimental firmware disclaimer](DISCLAIMER.md) and [binary redistribution review](BINARY-REDISTRIBUTION-REVIEW.md).
