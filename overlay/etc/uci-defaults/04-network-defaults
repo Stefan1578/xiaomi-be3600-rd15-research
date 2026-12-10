@@ -4,18 +4,14 @@
 # WAN is DHCP on port4; LAN is 192.168.50.1/24 on ports 1-3.
 # AP mode remains selectable from the LuCI RD15 Operating Mode page.
 . /lib/functions.sh
+. /lib/functions/rd15-mac.sh
 
 LAN_MAC=$(/sbin/getmac lan 2>/dev/null)
 WAN_MAC=$(/sbin/getmac wan 2>/dev/null)
-valid_art_mac() {
-	case "$(printf '%s' "$1" | tr 'A-F' 'a-f')" in
-		""|ff:ff:ff:ff:ff:ff|8c:29:c3:60:34:41|8c:29:c3:60:34:42|8c:29:c3:60:34:43) return 1 ;;
-	esac
-	printf '%s\n' "$1" | grep -Eq '^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$'
-}
-valid_art_mac "$LAN_MAC" || LAN_MAC=""
-valid_art_mac "$WAN_MAC" || WAN_MAC=""
+rd15_valid_mac "$LAN_MAC" || LAN_MAC=""
+rd15_valid_mac "$WAN_MAC" || WAN_MAC=""
 [ "$WAN_MAC" != "$LAN_MAC" ] || WAN_MAC=""
+
 [ -n "$LAN_MAC" ] || {
 	uci -q delete network.br_lan.macaddr 2>/dev/null || true
 	uci -q delete network.lan.macaddr 2>/dev/null || true
