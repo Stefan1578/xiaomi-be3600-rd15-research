@@ -1,10 +1,12 @@
 # Xiaomi BE3600 RD15 — OpenWrt research
 
-Reverse-engineering and live-system research for the Xiaomi BE3600 RD15, board AP-MI04.1-C2 / Qualcomm IPQ5332. The work focuses on Ethernet, the YT921x switch, reset sequencing, PCS topology, vendor acceleration, and safe recovery constraints.
+Reverse-engineering and firmware generalization research for the Xiaomi BE3600 RD15, board AP-MI04.1-C2 / Qualcomm IPQ5332. The goal is to turn owner-specific configurations into a generic build for other compatible Chinese-market RD15 units.
 
-**Status: pre-release research — no public flashable firmware release is available yet.** A dual-mode ARM32 candidate using the Xiaomi-compatible 5.4.213 kernel was generated locally on 2026-12-10. It starts in Router mode (WAN DHCP on port4; LAN 192.168.50.1/24 on ports1–3) and offers an Italian LuCI selector for Router and Access Point modes. The candidate passed structural image checks but has not been boot-tested on hardware, has no demonstrated recovery path, and has not passed the vendor-binary redistribution review. The images are not published for download. See [dual-mode candidate report](docs/dual-mode-candidate-2026-12-10.md) and [distribution readiness](docs/distribution-readiness.md) before attempting any installation.
+**Status: experimental pre-release.** The source configurations have been operating on two owner-held RD15 units. The current generalized Router/Access Point candidate is a separate artifact: it has passed structural image and packaging checks, but that exact generalized image has not been installed or boot-tested on hardware. Its behavior on other units is therefore not guaranteed.
 
-For the previously used first SSH access to Xiaomi stock firmware, see [RD15 installation and SSH guide](docs/INSTALLAZIONE.md). It documents the password-retrieval command followed by temporary Dropbear activation, and explicitly records that the third-party helper's upstream URL and license still need verification.
+The candidate uses the Xiaomi-compatible ARM32 5.4.213 kernel. It starts in Router mode (WAN DHCP on port4; LAN 192.168.50.1/24 on ports1–3) and offers an Italian LuCI selector for Router and Access Point modes. The image files remain local and are not currently offered as public downloads. See the [dual-mode candidate report](docs/dual-mode-candidate-2026-12-10.md), [distribution readiness](docs/distribution-readiness.md) and [experimental firmware disclaimer](docs/DISCLAIMER.md).
+
+For the previously used first SSH access to Xiaomi stock firmware, see [RD15 installation and SSH guide](docs/INSTALLAZIONE.md). It documents password retrieval followed by temporary Dropbear activation. The third-party helper's upstream URL and license still need verification.
 
 ## Live target status
 
@@ -15,15 +17,15 @@ A read-only inventory was collected over authenticated SSH on 2026-12-03. It rec
 - [2026-12-03 access-point tuning and LAN benchmarks](reports/2026-12-03-access-point-tuning.md)
 - [Distribution readiness and release blockers](docs/distribution-readiness.md)
 
-The live inventory supersedes the earlier statement that the target had not been flashed or persistently modified. Historical research notes remain useful but must not be mistaken for the current live software state.
+The live inventory supersedes earlier statements about the target's software state. Device-specific dumps and identifiers are not release assets.
 
 ## Research scope and evidence levels
 
 The repository separates:
-- **Observed live on target** — queried directly from the running system.
+- **Observed live on target** — queried directly from a running system.
 - **Observed in files/builds** — directly verified in inspected artifacts.
 - **Corroborated inference** — supported by multiple sources, but not directly read from the live target.
-- **Unverified on target** — requires further controlled validation.
+- **Unverified on target** — requires controlled validation.
 
 ## Existing research findings
 
@@ -42,7 +44,7 @@ The recorded DTS compile used Linux 6.12.112. Generated DTB SHA-256:
 ba7f2b7562fc3a8f41da6857f85838200247c0a9a685d9c4393fbd53d4c3e1ce
 ~~~
 
-This identifies the audit's compiled DTB, not a firmware image. Firmware artifacts found during the audit were dated 2026-11-28 and predated the 2026-11-29 DTS changes; they must not be used as validation of the later candidate.
+This identifies the audit's compiled DTB, not a firmware image.
 
 ## Contributions
 
@@ -50,4 +52,4 @@ Corrections backed by source links, exact firmware versions, reproducible comman
 
 ## Disclaimer
 
-Experimental hardware research. It may contain incomplete or incorrect hypotheses. It is not endorsed by Xiaomi, Qualcomm, Motorcomm or the OpenWrt project. Do not flash candidate files to a device based on this repository alone.
+Experimental hardware research. The generalized image is not certified, and its installation risks include loss of network access or device recovery. Read [the full disclaimer](docs/DISCLAIMER.md) and the release-readiness document before considering installation.
