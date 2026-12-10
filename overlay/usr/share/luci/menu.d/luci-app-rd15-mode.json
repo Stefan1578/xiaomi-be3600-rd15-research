@@ -1,0 +1,15 @@
+{
+  "admin/network/rd15-mode": {
+    "title": "Modalità operativa RD15",
+    "order": 5,
+    "action": {
+      "type": "view",
+      "path": "rd15-mode/mode"
+    },
+    "depends": {
+      "acl": [
+        "luci-app-rd15-mode"
+      ]
+    }
+  }
+}
