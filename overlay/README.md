@@ -9,7 +9,8 @@ Contents:
 - `usr/sbin/rd15-mode-apply`: Router/AP transition helper with backups.
 - `www/luci-static/resources/view/rd15-mode/mode.js`: Italian LuCI page.
 - Existing menu and rpcd ACL JSON files in the adjacent directories.
-- `tests/test-rd15-mac.sh`: host-side regression checks.
+- `tests/test-rd15-mac.sh`: host-side MAC validation regression checks.
+- `tests/test-rd15-mode-apply.sh`: simulated Router/AP transition tests using stubbed UCI and system commands.
 
 This overlay is not a complete firmware build system and is not flashable. It contains no kernel, Xiaomi/QSDK root filesystem, Qualcomm driver binaries, Wi-Fi firmware, board data, ART/calibration, unit identifiers, keys or stock SSH helper. The generalized binary remains unpublished because vendor-component provenance and redistribution rights are not yet established.
 
