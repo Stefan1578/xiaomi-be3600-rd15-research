@@ -1,7 +1,16 @@
-# RD15 dual-mode overlay
+# RD15 dual-mode source overlay
 
-These files are the project-authored Router/AP defaults and LuCI mode selector for the Xiaomi BE3600 RD15.
+Source-only OpenWrt overlay for the Xiaomi BE3600 RD15 Router/AP configuration.
 
-The overlay is source-only and licensed GPL-2.0-only as marked in the source files. It does not contain or relicense Xiaomi/Qualcomm software, firmware, drivers, calibration, or stock rootfs contents.
+Contents:
+- `lib/functions/rd15-mac.sh`: shared ART-derived MAC validator.
+- `etc/board.d/02_network`: DSA port mapping and safe LAN MAC selection.
+- `etc/uci-defaults/04-network-defaults`: Router-mode first-boot defaults.
+- `usr/sbin/rd15-mode-apply`: Router/AP transition helper with backups.
+- `www/luci-static/resources/view/rd15-mode/mode.js`: Italian LuCI page.
+- Existing menu and rpcd ACL JSON files in the adjacent directories.
+- `tests/test-rd15-mac.sh`: host-side regression checks.
 
-This is not a complete firmware build tree and is not flashable by itself. Port mapping, boot behavior, driver dependencies, vendor package compatibility and recovery must be validated independently on the exact hardware revision before use.
+This overlay is not a complete firmware build system and is not flashable. It contains no kernel, Xiaomi/QSDK root filesystem, Qualcomm driver binaries, Wi-Fi firmware, board data, ART/calibration, unit identifiers, keys or stock SSH helper. The generalized binary remains unpublished because vendor-component provenance and redistribution rights are not yet established.
+
+See the repository's disclaimer, binary redistribution audit, Ethernet static audit and MAC validation rebuild addendum. Hardware 2.5 GbE negotiation is not yet validated.
