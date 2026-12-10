@@ -53,3 +53,10 @@ Corrections backed by source links, exact firmware versions, reproducible comman
 ## Disclaimer
 
 Experimental hardware research. The generalized image is not certified, and its installation risks include loss of network access or device recovery. Read [the full disclaimer](docs/DISCLAIMER.md) and the release-readiness document before considering installation.
+
+## Latest technical audits
+
+- [Ethernet 2.5 GbE static audit](docs/ETHERNET-2P5G-STATIC-AUDIT-2026-12-10.md) — Motorcomm YT8821/YT9215 driver presence and remaining hardware checks.
+- [MAC validation rebuild addendum](docs/MAC-VALIDATION-REBUILD-ADDENDUM-2026-12-10.md) — shared ART MAC validation, regression tests and rebuilt private candidate checks.
+
+The generalized firmware images remain unpublished: vendor binary redistribution rights are unresolved, and physical 2.5 GbE operation has not been validated on hardware.
