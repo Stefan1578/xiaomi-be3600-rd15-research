@@ -10,7 +10,7 @@ The first-boot script continues to obtain LAN and WAN separately with `/sbin/get
 
 ## Regression checks
 
-`dist/source-only/tests/test-rd15-mac.sh` runs 11 host-side cases. Result: **11 passed**. `sh -n` passed for the shared helper, board script, first-boot defaults and mode-switch helper. `node --check` passed for the LuCI view; both JSON files parse successfully.
+`dist/source-only/tests/test-rd15-mac.sh` runs 11 host-side cases. Result: **11 passed**. `dist/source-only/tests/test-rd15-mode-apply.sh` runs the Router/AP helper against stubbed UCI, getmac, reload and Wi-Fi commands; it checks port membership, DHCP behavior, firewall assignments, timestamped backups, duplicate-MAC rejection and invalid-MAC override deletion. Result: **passed**. `sh -n` passed for the shared helper, board script, first-boot defaults and mode-switch helper. `node --check` passed for the LuCI view; both JSON files parse successfully.
 
 ## Rebuilt image artifacts
 
