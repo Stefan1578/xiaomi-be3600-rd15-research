@@ -1,6 +1,6 @@
 # Distribution readiness — Xiaomi BE3600 RD15
 
-**Status: experimental pre-release. Binary publication remains blocked pending redistribution-rights review and completion of the release safety documentation.**
+**Status: experimental source/research release. The current flashable binaries are not cleared for redistribution and will not be published.**
 
 This document distinguishes the owner-specific firmware configurations from the generalized image built from them.
 
@@ -73,4 +73,4 @@ That procedure is not a generic copy-and-paste recipe:
 - Use GitHub Releases for binary assets; keep source, build metadata, checksums, notices and installation/recovery instructions in the repository.
 - Until a release passes the required checks, describe the project as experimental/pre-release and do not imply universal RD15 compatibility.
 
-See [the experimental firmware disclaimer](DISCLAIMER.md) and [binary redistribution review](BINARY-REDISTRIBUTION-REVIEW.md).
+See [the experimental firmware disclaimer](DISCLAIMER.md), [binary redistribution review](BINARY-REDISTRIBUTION-REVIEW.md) and [redistribution decision](REDISTRIBUTION-DECISION.md).
