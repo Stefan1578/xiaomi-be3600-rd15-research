@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Xiaomi RD15 operating-mode switcher: router <-> access point.
 set -eu
+. /lib/functions/rd15-mac.sh
 MODE="${1:-}"
 if [ "$MODE" = "status" ]; then
   uci -q get rd15mode.main.mode || echo router
@@ -66,11 +67,17 @@ case "$MODE" in
     uci -q set network.wan.proto='dhcp'
     WAN_MAC=$(/sbin/getmac wan 2>/dev/null || true)
     LAN_MAC=$(/sbin/getmac lan 2>/dev/null || true)
-    case "$(printf '%s' "$WAN_MAC" | tr 'A-F' 'a-f')" in
-      ""|ff:ff:ff:ff:ff:ff|8c:29:c3:60:34:41|8c:29:c3:60:34:42|8c:29:c3:60:34:43) WAN_MAC="" ;;
-    esac
+    rd15_valid_mac "$LAN_MAC" || LAN_MAC=""
+    rd15_valid_mac "$WAN_MAC" || WAN_MAC=""
     [ "$WAN_MAC" != "$LAN_MAC" ] || WAN_MAC=""
-    if printf '%s\n' "$WAN_MAC" | grep -Eq '^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$'; then
+    if [ -n "$LAN_MAC" ]; then
+      uci -q set network.br_lan.macaddr="$LAN_MAC"
+      uci -q set network.lan.macaddr="$LAN_MAC"
+    else
+      uci -q delete network.br_lan.macaddr 2>/dev/null || true
+      uci -q delete network.lan.macaddr 2>/dev/null || true
+    fi
+    if [ -n "$WAN_MAC" ]; then
       uci -q set network.wan.macaddr="$WAN_MAC"
     else
       uci -q delete network.wan.macaddr 2>/dev/null || true
