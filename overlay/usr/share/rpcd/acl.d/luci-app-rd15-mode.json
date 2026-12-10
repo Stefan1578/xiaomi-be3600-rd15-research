@@ -1,0 +1,15 @@
+{
+  "luci-app-rd15-mode": {
+    "description": "Allow changing the Xiaomi RD15 operating mode using the fixed mode helper",
+    "read": {
+      "file": {
+        "/usr/sbin/rd15-mode-apply *": [ "exec" ]
+      }
+    },
+    "write": {
+      "file": {
+        "/usr/sbin/rd15-mode-apply *": [ "exec" ]
+      }
+    }
+  }
+}
