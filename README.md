@@ -4,6 +4,8 @@ Reverse-engineering and live-system research for the Xiaomi BE3600 RD15, board A
 
 **Status: pre-release research — no public flashable firmware release is available yet.** A dual-mode ARM32 candidate using the Xiaomi-compatible 5.4.213 kernel was generated locally on 2026-12-10. It starts in Router mode (WAN DHCP on port4; LAN 192.168.50.1/24 on ports1–3) and offers an Italian LuCI selector for Router and Access Point modes. The candidate passed structural image checks but has not been boot-tested on hardware, has no demonstrated recovery path, and has not passed the vendor-binary redistribution review. The images are not published for download. See [dual-mode candidate report](docs/dual-mode-candidate-2026-12-10.md) and [distribution readiness](docs/distribution-readiness.md) before attempting any installation.
 
+For the previously used first SSH access to Xiaomi stock firmware, see [RD15 installation and SSH guide](docs/INSTALLAZIONE.md). It documents the password-retrieval command followed by temporary Dropbear activation, and explicitly records that the third-party helper's upstream URL and license still need verification.
+
 ## Live target status
 
 A read-only inventory was collected over authenticated SSH on 2026-12-03. It records the running OpenWrt revision, board identifier, kernel, CPU, memory, MTD/UBI layout, network and wireless status, loaded drivers, LuCI packages, and current storage usage.
